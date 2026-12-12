@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+.pnp.js
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# build output
+.next/
+dist/
+build/
+out/
+coverage/
+
+# next generated
+next-env.d.ts
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+*.pem
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# caches
+.turbo/
+.vercel/
+*.tsbuildinfo
