@@ -10,10 +10,10 @@ export function CartFab() {
 
   return (
     <Link
-      href="/devis"
-      className="fixed bottom-5 right-5 z-50 rounded-full bg-clay px-5 py-3 text-sm font-medium text-cream shadow-lg transition-colors hover:bg-clay/90"
+      href="/panier"
+      className="fixed bottom-5 right-5 z-40 rounded-full bg-[#4f4f4c] px-5 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-black"
     >
-      Devis ({count})
+      Panier ({count})
     </Link>
   );
 }
