@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { cartTotal, useCart } from "@/lib/cart-store";
-import { formatDzd } from "@/lib/format";
+import { cartTotal, getCartItemTotal, useCart } from "@/lib/cart-store";
+import { formatCurrency } from "@/lib/tile-calculator";
 
 type Errors = Partial<Record<"name" | "email", string>>;
 
@@ -52,7 +52,7 @@ export function DevisClient() {
         <h2 className="font-serif text-2xl">Merci, votre demande est prête.</h2>
         <p className="mt-2 text-ink/70">
           {items.length} référence(s) — total estimé{" "}
-          <strong>{formatDzd(total)}</strong>.
+          <strong>{formatCurrency(total, items[0]?.currency ?? "DZD")}</strong>.
         </p>
         <p className="mt-2 text-sm text-ink/60">
           Démo : l’envoi automatique par email sera activé à l’étape
@@ -108,7 +108,9 @@ export function DevisClient() {
                       {item.title}
                     </Link>
                     <p className="text-sm text-ink/60">
-                      {formatDzd(item.pricePerUnit)} / {unitLabel[item.unit]}
+                      {item.boxes !== undefined
+                        ? `${item.boxes} boîte(s) · ${item.quantity} m²`
+                        : `${formatCurrency(item.pricePerUnit, item.currency ?? "DZD")} / ${unitLabel[item.unit]}`}
                     </p>
                   </div>
                   <label className="text-sm">
@@ -126,7 +128,10 @@ export function DevisClient() {
                     />
                   </label>
                   <span className="w-28 text-right text-sm font-medium">
-                    {formatDzd(item.pricePerUnit * item.quantity)}
+                    {formatCurrency(
+                      getCartItemTotal(item),
+                      item.currency ?? "DZD",
+                    )}
                   </span>
                   <button
                     type="button"
@@ -148,7 +153,8 @@ export function DevisClient() {
                 Vider
               </button>
               <p className="text-lg font-medium">
-                Total estimé : {formatDzd(total)}
+                Total estimé :{" "}
+                {formatCurrency(total, items[0]?.currency ?? "DZD")}
               </p>
             </div>
           </>
